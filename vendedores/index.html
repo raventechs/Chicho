@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   ARCHIVO: vendedores/index.html
-  VERSIÓN: v2.5
+  VERSIÓN: v2.6
   FECHA: 14/11/2026
   PROYECTO: RavenTechs — App para vendedores
   CHANGELOG:
+  - v2.6 (27/11/2026): catálogo: se suma FichAR (control horario: el empleado marca entrada, break y salida desde el celular; el dueño ve las horas). Con demo, instructivo y folleto. No toca vendedores, envíos ni cobranza.
   - v2.5 (18/11/2026): catálogo: se suma GastAr (gastos del hogar, plan personal y Plus grupo familiar) como «Próximamente»; falta cargar la clave de avisos y decidir su venta. No toca vendedores, envíos ni cobranza.
   - v2.4 (14/11/2026): VIDEOS DE VENTA. Las apps de caja con sucursales (CarneAR, PizzAR, PanAR, PuntoVenta, lavAR, BarbeAR, PeloteAR) tienen dos videos (Básica con sucursales y Completa) en ventas.raventechsapp.com/videos/. En la ficha: botón «🎬 Videos» y en el envío un selector «Qué le mando» (prueba gratis / video Básica / video Completa) que arma el mensaje de WhatsApp con el link del video. El envío del video se registra con tipo «video» y NO genera tareas de seguimiento. Incluye la v2.3 (Cobranza y Mis ventas).
   - v2.3 (09/11/2026): COBRANZA Y COMISIONES. El admin tiene la solapa «Cobranza»: lista de clientes por cobrar con estado de la prueba (día X de 14), botones «Cobrado Básico» / «Cobrado Full» (sin escribir montos), comisión del vendedor calculada sola (40% del alta), liquidación mensual con un botón por vendedor, aviso por WhatsApp, deshacer un cobro por error y planilla CSV. Cada vendedor tiene «Mis ventas»: sus clientes, en qué estado está cada prueba, cuántos pagaron y cuánta comisión tiene pendiente o ya liquidada. Requiere reglas nuevas (colección altas). No modifica envíos, vendedores, visitas ni seguimientos existentes.
@@ -250,6 +251,10 @@ const APPS = [
     d:'Para negocios con varios locales: ventas, compras y gastos desde el celular, cuenta corriente de clientes con control de morosidad y visibilidad en tiempo real para el dueño.',
     b:['Hasta 30 sucursales','Cuenta corriente y morosidad','El dueño ve todo en tiempo real'],
     url:D('puntoventa'), demo:D('puntoventa'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-puntoventa.html', ayuda:D('puntoventa')+'ayuda/' },
+  { id:'fichar', n:'FichAR', e:'⏱️', r:'Comercio', t:'Control horario: chau tarjeta de fichaje', ok:true,
+    d:'Reemplaza la tarjeta de fichaje: cada empleado marca entrada, break y salida con un toque desde su celular, y el dueño ve las horas de todos por día, semana y mes, con llegadas tarde y exportación a Excel.',
+    b:['El empleado marca en un toque y no ve nada más','Ubicación confirmada solo al marcar','Horas por empleado, llegadas tarde y CSV'],
+    url:D('fichar'), demo:D('fichar'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-fichar.html', ayuda:D('fichar')+'ayuda/' },
   { id:'lavar', video:true, n:'lavAR', e:'🚗', r:'Servicios', t:'Lavaderos con fidelización por patente', ok:true,
     d:'El lavadero registra cada servicio por patente, fideliza a sus clientes con beneficios y maneja sucursales, empleados y gastos.',
     b:['Fidelización automática por patente','Sucursales, gastos y empleados','Caja y reportes del día'],
