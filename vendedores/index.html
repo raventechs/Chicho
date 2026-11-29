@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   ARCHIVO: vendedores/index.html
-  VERSIÓN: v3.6
+  VERSIÓN: v3.7
   FECHA: 14/11/2026
   PROYECTO: RavenTechs — App para vendedores
   CHANGELOG:
+  - v3.7 (29/11/2026): «Ver demo» abre la app sin carteles de demo ni de prueba (?vend=1).
   - v3.6 (29/11/2026): «sin cuenta» en las demos tiempo real que no piden cuenta, y pasos para armar las que sí.
   - v3.5 (29/11/2026): «Demo tiempo real» también en TimbreAR, CompraZona, SaludAR, MiAgenda y manejAr.
   - v3.4 (29/11/2026): «Demo tiempo real» también en GastAR (vos + tu pareja).
@@ -247,6 +248,8 @@ const MODO_LOCAL = !FIREBASE_CONFIG.apiKey;
 
 /* ═════════ CATÁLOGO ═════════ */
 const D = (dom) => 'https://' + dom + '.raventechsapp.com/';
+// Demo abierta por el vendedor: ?vend=1 saca los carteles de demo y de prueba (ensucian la vista al mostrarla)
+const conVend = u => u ? u + (u.includes('?') ? '&' : '?') + 'vend=1' : u;
 const APPS = [
   { id:'carnear', video:true, n:'CarneAR', e:'🥩', r:'Comercio', t:'Caja para carnicerías', ok:true,
     d:'Sistema de caja pensado para carnicerías: vende por unidad o por peso, controla el stock, los gastos y el cierre de caja, y suma sucursales cuando el negocio crece.',
@@ -548,7 +551,7 @@ window.abrirFicha = id => {
     <div class="ficha-h"><span class="em">${a.e}</span><div><h3>${esc(a.n)}</h3><p>${esc(a.t)}</p></div></div>
     ${a.ok ? '' : '<div class="aviso">Esta app todavía está en desarrollo: se puede mostrar, pero no enviar como prueba.</div>'}
     <div class="box"><p>${esc(a.d)}</p><ul>${a.b.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>
-    <div class="links">${link(a.demo, '▶ Ver demo')}${a.vivo ? link(a.vivo, SIN_CUENTA.includes(a.id) ? '📱📱 Demo tiempo real <i class="sinc">sin cuenta</i>' : '📱📱 Demo tiempo real') : ''}${a.video ? link(videoLink('basica'), '🎬 Videos') : ''}${link(a.ayuda, '📖 Instructivo')}${link(a.ficha, '📄 Folleto')}</div>
+    <div class="links">${link(conVend(a.demo), '▶ Ver demo')}${a.vivo ? link(a.vivo, SIN_CUENTA.includes(a.id) ? '📱📱 Demo tiempo real <i class="sinc">sin cuenta</i>' : '📱📱 Demo tiempo real') : ''}${a.video ? link(videoLink('basica'), '🎬 Videos') : ''}${link(a.ayuda, '📖 Instructivo')}${link(a.ficha, '📄 Folleto')}</div>
     ${a.vivo && CUENTA[a.id] ? `<details class="box cuenta"><summary>🔑 Cómo armar la demo tiempo real (pide cuenta)</summary><ol>${CUENTA[a.id].map(x => '<li>' + esc(x) + '</li>').join('')}</ol><p class="mut">Podés usar la cuenta demo compartida que te pase RavenTechs, o armar la tuya propia con tus cuentas de Google.</p></details>` : ''}
     ${a.ok ? `
     <h2>${a.video ? "Enviar por WhatsApp" : "Enviar la prueba por WhatsApp"}</h2>
