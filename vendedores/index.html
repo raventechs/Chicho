@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   ARCHIVO: vendedores/index.html
-  VERSIÓN: v2.8
+  VERSIÓN: v2.9
   FECHA: 14/11/2026
   PROYECTO: RavenTechs — App para vendedores
   CHANGELOG:
+  - v2.9 (29/11/2026): «Demo tiempo real» también en lavAR y PuntoVenta.
   - v2.8 (29/11/2026): «Demo tiempo real» también en PizzAR y PanAR.
   - v2.7 (29/11/2026): catálogo: link «📱📱 Demo tiempo real» al muestrario de pantalla doble (FichAR, CarneAR y BarbeAR). No toca vendedores, envíos ni cobranza.
   - v2.6 (27/11/2026): catálogo: se suma FichAR (control horario: el empleado marca entrada, break y salida desde el celular; el dueño ve las horas). Con demo, instructivo y folleto. No toca vendedores, envíos ni cobranza.
@@ -252,7 +253,7 @@ const APPS = [
   { id:'puntoventa', video:true, n:'PuntoVenta', e:'🏪', r:'Comercio', t:'Punto de venta multi-sucursal', ok:true,
     d:'Para negocios con varios locales: ventas, compras y gastos desde el celular, cuenta corriente de clientes con control de morosidad y visibilidad en tiempo real para el dueño.',
     b:['Hasta 30 sucursales','Cuenta corriente y morosidad','El dueño ve todo en tiempo real'],
-    url:D('puntoventa'), demo:D('puntoventa'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-puntoventa.html', ayuda:D('puntoventa')+'ayuda/' },
+    url:D('puntoventa'), demo:D('puntoventa'), vivo:D('puntoventa')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-puntoventa.html', ayuda:D('puntoventa')+'ayuda/' },
   { id:'fichar', n:'FichAR', e:'⏱️', r:'Comercio', t:'Control horario: chau tarjeta de fichaje', ok:true,
     d:'Reemplaza la tarjeta de fichaje: cada empleado marca entrada, break y salida con un toque desde su celular, y el dueño ve las horas de todos por día, semana y mes, con llegadas tarde y exportación a Excel.',
     b:['El empleado marca en un toque y no ve nada más','Ubicación confirmada solo al marcar','Horas por empleado, llegadas tarde y CSV'],
@@ -260,7 +261,7 @@ const APPS = [
   { id:'lavar', video:true, n:'lavAR', e:'🚗', r:'Servicios', t:'Lavaderos con fidelización por patente', ok:true,
     d:'El lavadero registra cada servicio por patente, fideliza a sus clientes con beneficios y maneja sucursales, empleados y gastos.',
     b:['Fidelización automática por patente','Sucursales, gastos y empleados','Caja y reportes del día'],
-    url:D('lavar'), demo:D('lavar'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-lavar.html', ayuda:D('lavar')+'ayuda/' },
+    url:D('lavar'), demo:D('lavar'), vivo:D('lavar')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-lavar.html', ayuda:D('lavar')+'ayuda/' },
   { id:'barbear', video:true, n:'BarbeAR', e:'💈', r:'Servicios', t:'Turnos y caja para barberías', ok:true,
     d:'La barbería maneja su caja y sus turnos, y el cliente reserva solo desde un link, sin mensajes ni llamadas.',
     b:['Reservas online por link','Agenda y caja en un solo lugar','Menos ausencias y menos mensajes'],
