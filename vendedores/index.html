@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   ARCHIVO: vendedores/index.html
-  VERSIÓN: v3.4
+  VERSIÓN: v3.5
   FECHA: 14/11/2026
   PROYECTO: RavenTechs — App para vendedores
   CHANGELOG:
+  - v3.5 (29/11/2026): «Demo tiempo real» también en TimbreAR, CompraZona, SaludAR, MiAgenda y manejAr.
   - v3.4 (29/11/2026): «Demo tiempo real» también en GastAR (vos + tu pareja).
   - v3.3 (29/11/2026): «Demo tiempo real» también en EmpresAR (panel + carga de documentos).
   - v3.2 (29/11/2026): «Demo tiempo real» también en SecurePro (dueño + técnico).
@@ -290,15 +291,15 @@ const APPS = [
   { id:'manejar', n:'manejAr', e:'🚕', r:'Movilidad', t:'Ganancias reales para choferes de apps', ok:true,
     d:'Para choferes de Uber, Didi y Cabify: muestra cuánto ganan de verdad después de combustible y gastos, y ofrece un plan para flotas.',
     b:['Ganancia real por viaje y por día','Control de combustible y gastos','Plan para dueños de flota'],
-    url:'https://raventechs.github.io/ManejAr/manejar.html', demo:'https://raventechs.github.io/ManejAr/manejar.html?demo=1', ficha:'https://ventas.raventechsapp.com/folletos/folleto-manejar.html', ayuda:'https://ventas.raventechsapp.com/ayuda/manejar/' },
+    url:'https://raventechs.github.io/ManejAr/manejar.html', demo:'https://raventechs.github.io/ManejAr/manejar.html?demo=1', vivo:'https://raventechs.github.io/ManejAr/muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-manejar.html', ayuda:'https://ventas.raventechsapp.com/ayuda/manejar/' },
   { id:'saludar', n:'SaludAR', e:'💊', r:'Personas', t:'Recordatorios de medicación', ok:true,
     d:'Avisa a tiempo cada toma de medicación y cada turno médico, y permite que la familia acompañe a un adulto mayor.',
     b:['Notificaciones a la hora justa','Modo familiar con un veedor','Turnos médicos en el mismo lugar'],
-    url:D('saludar'), demo:D('saludar'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-saludar.html', ayuda:D('saludar')+'ayuda/' },
+    url:D('saludar'), demo:D('saludar'), vivo:D('saludar')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-saludar.html', ayuda:D('saludar')+'ayuda/' },
   { id:'miagenda', n:'MiAgenda', e:'📅', r:'Personas', t:'Agenda grupal', ok:true,
     d:'Una agenda compartida para familias, equipos o grupos, con actividades en común, recordatorios y cada integrante con su propia agenda.',
     b:['Actividades del grupo en un solo lugar','Recordatorios','Agenda personal de cada integrante'],
-    url:D('miagenda'), demo:D('miagenda'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-miagenda.html', ayuda:D('miagenda')+'ayuda/' },
+    url:D('miagenda'), demo:D('miagenda'), vivo:D('miagenda')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-miagenda.html', ayuda:D('miagenda')+'ayuda/' },
   { id:'gastar', n:'GastAr', e:'💸', r:'Hogar', t:'Gastos del hogar con vencimientos y avisos', ok:false,
     d:'Los gastos y vencimientos de la casa en un solo lugar: alquiler, servicios y tarjetas, con aviso antes de cada vencimiento. Plan personal, o Plus grupo familiar para compartir con la pareja o la familia (hasta 5 personas).',
     b:['Vencimientos ordenados por color y avisos en el celular','Cada gasto marcado como fijo, opcional o innecesario','Plus grupo familiar: hasta 5 personas con los mismos gastos'],
@@ -310,11 +311,11 @@ const APPS = [
   { id:'timbrear', n:'TimbreAR', e:'🔔', r:'Hogar', t:'Portero virtual para edificios', ok:true,
     d:'La visita escanea un QR en la entrada, elige el departamento y al residente le llega el aviso en su celular: atiende, habla y abre la puerta, sin instalar nada.',
     b:['Sin portero ni intercom','QR en la entrada','El residente atiende desde su celular'],
-    url:D('timbrear'), demo:D('timbrear')+'demo.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-timbrear.html', ayuda:'https://timbrear.raventechsapp.com/ayuda/' },
+    url:D('timbrear'), demo:D('timbrear')+'demo.html', vivo:D('timbrear')+'demo.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-timbrear.html', ayuda:'https://timbrear.raventechsapp.com/ayuda/' },
   { id:'comprazona', n:'CompraZona', e:'🛒', r:'Comercio', t:'Marketplace local de garrafas y agua', ok:true,
     d:'Los vecinos piden garrafas y agua a las empresas de su zona con el mapa y el historial de pedidos; las empresas reciben los pedidos en tiempo real.',
     b:['Mapa de empresas cercanas','Pedidos en tiempo real para la empresa','Repetir un pedido con un toque'],
-    url:D('comprazona'), demo:D('comprazona'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-comprazona.html', ayuda:'https://comprazona.raventechsapp.com/ayuda/' },
+    url:D('comprazona'), demo:D('comprazona'), vivo:D('comprazona')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-comprazona.html', ayuda:'https://comprazona.raventechsapp.com/ayuda/' },
   { id:'gasar', n:'GasAR', e:'🔥', r:'Comercio', t:'Distribuidoras de gas', ok:true,
     d:'Para distribuidoras de gas: la central, las camionetas y los revendedores trabajan en el mismo sistema, con ventas, caja y cierre.',
     b:['Central, camionetas y revendedores','Ventas y caja ordenadas','Modo práctica para aprender'],
