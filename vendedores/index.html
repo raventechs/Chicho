@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   ARCHIVO: vendedores/index.html
-  VERSIÓN: v3.5
+  VERSIÓN: v3.6
   FECHA: 14/11/2026
   PROYECTO: RavenTechs — App para vendedores
   CHANGELOG:
+  - v3.6 (29/11/2026): «sin cuenta» en las demos tiempo real que no piden cuenta, y pasos para armar las que sí.
   - v3.5 (29/11/2026): «Demo tiempo real» también en TimbreAR, CompraZona, SaludAR, MiAgenda y manejAr.
   - v3.4 (29/11/2026): «Demo tiempo real» también en GastAR (vos + tu pareja).
   - v3.3 (29/11/2026): «Demo tiempo real» también en EmpresAR (panel + carga de documentos).
@@ -87,6 +88,9 @@ button{font:inherit;cursor:pointer}
 .links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
 .links a{display:block;text-align:center;text-decoration:none;background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:12px 6px;font-size:14px;font-weight:600}
 .links a.off{opacity:.4;pointer-events:none}
+.links a .sinc{display:block;font-style:normal;font-size:11px;color:#9be5b4;font-weight:700;margin-top:2px}
+.links a:has(.sinc){border-color:#2f8f5b;background:#12301f}
+.cuenta summary{cursor:pointer;font-weight:600}.cuenta ol{margin:8px 0 0 18px}.cuenta li{margin:4px 0}.cuenta .mut{color:var(--mut);font-size:13px;margin-top:8px}
 .aviso{background:#3a1d1d;color:#ffb3b3;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .ok{background:#12301f;color:#9be5b4;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .login{text-align:center;padding:40px 8px}
@@ -336,6 +340,21 @@ const APPS = [
     d:'Stock por empresa, presupuestos, hojas de ruta y app del chofer para operadores con depósito central. Hoy es una demo.', b:['En desarrollo'],
     url:'https://raventechs.github.io/logisar-demo/', demo:'https://raventechs.github.io/logisar-demo/', ficha:null, ayuda:null }
 ];
+const SIN_CUENTA = ['fichar','pelotear','gastar','manejar','timbrear'];
+const CUENTA = {
+  carnear:['Entrá arriba con la cuenta del dueño (Google).','Tené una sucursal activa con su código: la caja de abajo se abre sola con ese código.','Cargá una venta abajo y mirá cómo aparece arriba.'],
+  barbear:['Entrá arriba con la cuenta del dueño (Google).','Tené una sucursal activa con su código: la caja de abajo se abre sola.','Cargá un servicio o un turno abajo y mirá cómo aparece arriba.'],
+  pizzar:['Entrá arriba con la cuenta del dueño (Google).','El punto de venta de abajo se abre solo; si pide PIN, está en la barra de arriba.','Cargá una comanda abajo y mirá cómo aparece arriba.'],
+  panar:['Entrá arriba con la cuenta del dueño (Google).','El punto de venta de abajo se abre solo; si pide PIN, está en la barra de arriba.','Cargá una venta abajo y mirá cómo aparece arriba.'],
+  lavar:['Entrá arriba con la cuenta del dueño (Google) y tené una sucursal creada.','La vista del empleado de abajo se abre sola.','Registrá un lavado por patente abajo y mirá cómo aparece arriba.'],
+  puntoventa:['Entrá arriba con la cuenta del dueño (Google).','Desde el dueño invitá a un empleado con otro mail y aprobalo.','Abajo entrá con el mail de ese empleado y cargá una venta.'],
+  securepro:['Entrá arriba con la cuenta del dueño (Google).','Desde Equipo invitá a otro mail como Editor.','Abajo entrá con ese mail y cargá un cliente o presupuesto.'],
+  empresar:['Usá la misma cuenta de Google en las dos vistas.','Arriba se ve el panel y abajo los documentos.','Cargá un documento abajo y mirá cómo cambia el panel de arriba.'],
+  rodix:['Entrá arriba con la cuenta del dueño de la flota y activá flota y checklist.','Invitá a un chofer con otro mail.','Abajo entrá con el mail del chofer y tildá un insumo o confirmá la revisión.'],
+  saludar:['Arriba entrá con la cuenta del familiar invitado al perfil.','Abajo entrá con la cuenta del titular (el que toma la medicación).','Marcá una toma abajo y mirá cómo le llega al familiar.'],
+  miagenda:['Creá un grupo y sumá dos cuentas de Google al mismo grupo.','Arriba entrá con una cuenta y abajo con la otra.','Cargá una actividad grupal abajo y mirá cómo aparece arriba.'],
+  comprazona:['Usá una cuenta de empresa adherida al marketplace.','Arriba se abre el panel de la empresa y abajo la vista del vecino, con la misma cuenta.','Hacé un pedido abajo y mirá cómo entra arriba en tiempo real.']
+};
 const RUBROS = ['Todas','Comercio','Servicios','Movilidad','Personas','Hogar','Próximamente'];
 
 /* ═════════ UTILIDADES ═════════ */
@@ -529,7 +548,8 @@ window.abrirFicha = id => {
     <div class="ficha-h"><span class="em">${a.e}</span><div><h3>${esc(a.n)}</h3><p>${esc(a.t)}</p></div></div>
     ${a.ok ? '' : '<div class="aviso">Esta app todavía está en desarrollo: se puede mostrar, pero no enviar como prueba.</div>'}
     <div class="box"><p>${esc(a.d)}</p><ul>${a.b.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>
-    <div class="links">${link(a.demo, '▶ Ver demo')}${a.vivo ? link(a.vivo, '📱📱 Demo tiempo real') : ''}${a.video ? link(videoLink('basica'), '🎬 Videos') : ''}${link(a.ayuda, '📖 Instructivo')}${link(a.ficha, '📄 Folleto')}</div>
+    <div class="links">${link(a.demo, '▶ Ver demo')}${a.vivo ? link(a.vivo, SIN_CUENTA.includes(a.id) ? '📱📱 Demo tiempo real <i class="sinc">sin cuenta</i>' : '📱📱 Demo tiempo real') : ''}${a.video ? link(videoLink('basica'), '🎬 Videos') : ''}${link(a.ayuda, '📖 Instructivo')}${link(a.ficha, '📄 Folleto')}</div>
+    ${a.vivo && CUENTA[a.id] ? `<details class="box cuenta"><summary>🔑 Cómo armar la demo tiempo real (pide cuenta)</summary><ol>${CUENTA[a.id].map(x => '<li>' + esc(x) + '</li>').join('')}</ol><p class="mut">Podés usar la cuenta demo compartida que te pase RavenTechs, o armar la tuya propia con tus cuentas de Google.</p></details>` : ''}
     ${a.ok ? `
     <h2>${a.video ? "Enviar por WhatsApp" : "Enviar la prueba por WhatsApp"}</h2>
     <div class="box">
