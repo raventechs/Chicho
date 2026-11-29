@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   ARCHIVO: vendedores/index.html
-  VERSIÓN: v2.7
+  VERSIÓN: v2.8
   FECHA: 14/11/2026
   PROYECTO: RavenTechs — App para vendedores
   CHANGELOG:
+  - v2.8 (29/11/2026): «Demo tiempo real» también en PizzAR y PanAR.
   - v2.7 (29/11/2026): catálogo: link «📱📱 Demo tiempo real» al muestrario de pantalla doble (FichAR, CarneAR y BarbeAR). No toca vendedores, envíos ni cobranza.
   - v2.6 (27/11/2026): catálogo: se suma FichAR (control horario: el empleado marca entrada, break y salida desde el celular; el dueño ve las horas). Con demo, instructivo y folleto. No toca vendedores, envíos ni cobranza.
   - v2.5 (18/11/2026): catálogo: se suma GastAr (gastos del hogar, plan personal y Plus grupo familiar) como «Próximamente»; falta cargar la clave de avisos y decidir su venta. No toca vendedores, envíos ni cobranza.
@@ -243,11 +244,11 @@ const APPS = [
   { id:'pizzar', video:true, n:'PizzAR', e:'🍕', r:'Comercio', t:'Caja y comandas para pizzerías', ok:true,
     d:'Desde la comanda hasta el cierre de caja: la pizzería anota los pedidos, cobra, controla los gastos y recibe el resumen del día por WhatsApp.',
     b:['Comandas y pedidos ordenados','Cierre de caja enviado por WhatsApp','Cajeros con acceso por link'],
-    url:D('pizzar'), demo:D('pizzar'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-pizzar.html', ayuda:D('pizzar')+'ayuda/' },
+    url:D('pizzar'), demo:D('pizzar'), vivo:D('pizzar')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-pizzar.html', ayuda:D('pizzar')+'ayuda/' },
   { id:'panar', video:true, n:'PanAR', e:'🥖', r:'Comercio', t:'Caja para panaderías', ok:true,
     d:'La panadería organiza ventas, gastos y cierre de caja desde el celular, con el resumen del turno listo para enviar.',
     b:['Ventas y gastos del día','Cierre de caja por WhatsApp','Cajeros por sucursal'],
-    url:D('panar'), demo:D('panar'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-panar.html', ayuda:D('panar')+'ayuda/' },
+    url:D('panar'), demo:D('panar'), vivo:D('panar')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-panar.html', ayuda:D('panar')+'ayuda/' },
   { id:'puntoventa', video:true, n:'PuntoVenta', e:'🏪', r:'Comercio', t:'Punto de venta multi-sucursal', ok:true,
     d:'Para negocios con varios locales: ventas, compras y gastos desde el celular, cuenta corriente de clientes con control de morosidad y visibilidad en tiempo real para el dueño.',
     b:['Hasta 30 sucursales','Cuenta corriente y morosidad','El dueño ve todo en tiempo real'],
