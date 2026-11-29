@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   ARCHIVO: vendedores/index.html
-  VERSIÓN: v2.6
+  VERSIÓN: v2.7
   FECHA: 14/11/2026
   PROYECTO: RavenTechs — App para vendedores
   CHANGELOG:
+  - v2.7 (29/11/2026): catálogo: link «📱📱 Demo tiempo real» al muestrario de pantalla doble (FichAR, CarneAR y BarbeAR). No toca vendedores, envíos ni cobranza.
   - v2.6 (27/11/2026): catálogo: se suma FichAR (control horario: el empleado marca entrada, break y salida desde el celular; el dueño ve las horas). Con demo, instructivo y folleto. No toca vendedores, envíos ni cobranza.
   - v2.5 (18/11/2026): catálogo: se suma GastAr (gastos del hogar, plan personal y Plus grupo familiar) como «Próximamente»; falta cargar la clave de avisos y decidir su venta. No toca vendedores, envíos ni cobranza.
   - v2.4 (14/11/2026): VIDEOS DE VENTA. Las apps de caja con sucursales (CarneAR, PizzAR, PanAR, PuntoVenta, lavAR, BarbeAR, PeloteAR) tienen dos videos (Básica con sucursales y Completa) en ventas.raventechsapp.com/videos/. En la ficha: botón «🎬 Videos» y en el envío un selector «Qué le mando» (prueba gratis / video Básica / video Completa) que arma el mensaje de WhatsApp con el link del video. El envío del video se registra con tipo «video» y NO genera tareas de seguimiento. Incluye la v2.3 (Cobranza y Mis ventas).
@@ -238,7 +239,7 @@ const APPS = [
   { id:'carnear', video:true, n:'CarneAR', e:'🥩', r:'Comercio', t:'Caja para carnicerías', ok:true,
     d:'Sistema de caja pensado para carnicerías: vende por unidad o por peso, controla el stock, los gastos y el cierre de caja, y suma sucursales cuando el negocio crece.',
     b:['Cobro rápido con varios medios de pago','Cierre de caja y gastos del día','Varias sucursales y cajeros con su propio acceso'],
-    url:D('carnear'), demo:D('carnear'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-carnear.html', ayuda:D('carnear')+'ayuda/' },
+    url:D('carnear'), demo:D('carnear'), vivo:D('carnear')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-carnear.html', ayuda:D('carnear')+'ayuda/' },
   { id:'pizzar', video:true, n:'PizzAR', e:'🍕', r:'Comercio', t:'Caja y comandas para pizzerías', ok:true,
     d:'Desde la comanda hasta el cierre de caja: la pizzería anota los pedidos, cobra, controla los gastos y recibe el resumen del día por WhatsApp.',
     b:['Comandas y pedidos ordenados','Cierre de caja enviado por WhatsApp','Cajeros con acceso por link'],
@@ -254,7 +255,7 @@ const APPS = [
   { id:'fichar', n:'FichAR', e:'⏱️', r:'Comercio', t:'Control horario: chau tarjeta de fichaje', ok:true,
     d:'Reemplaza la tarjeta de fichaje: cada empleado marca entrada, break y salida con un toque desde su celular, y el dueño ve las horas de todos por día, semana y mes, con llegadas tarde y exportación a Excel.',
     b:['El empleado marca en un toque y no ve nada más','Ubicación confirmada solo al marcar','Horas por empleado, llegadas tarde y CSV'],
-    url:D('fichar'), demo:D('fichar'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-fichar.html', ayuda:D('fichar')+'ayuda/' },
+    url:D('fichar'), demo:D('fichar'), vivo:D('fichar')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-fichar.html', ayuda:D('fichar')+'ayuda/' },
   { id:'lavar', video:true, n:'lavAR', e:'🚗', r:'Servicios', t:'Lavaderos con fidelización por patente', ok:true,
     d:'El lavadero registra cada servicio por patente, fideliza a sus clientes con beneficios y maneja sucursales, empleados y gastos.',
     b:['Fidelización automática por patente','Sucursales, gastos y empleados','Caja y reportes del día'],
@@ -262,7 +263,7 @@ const APPS = [
   { id:'barbear', video:true, n:'BarbeAR', e:'💈', r:'Servicios', t:'Turnos y caja para barberías', ok:true,
     d:'La barbería maneja su caja y sus turnos, y el cliente reserva solo desde un link, sin mensajes ni llamadas.',
     b:['Reservas online por link','Agenda y caja en un solo lugar','Menos ausencias y menos mensajes'],
-    url:D('barbear'), demo:D('barbear'), ficha:'https://ventas.raventechsapp.com/folletos/folleto-barbear.html', ayuda:D('barbear')+'ayuda/' },
+    url:D('barbear'), demo:D('barbear'), vivo:D('barbear')+'muestrario.html', ficha:'https://ventas.raventechsapp.com/folletos/folleto-barbear.html', ayuda:D('barbear')+'ayuda/' },
   { id:'pelotear', video:true, n:'PeloteAR', e:'⚽', r:'Servicios', t:'Reservas de canchas', ok:true,
     d:'Complejos de canchas de fútbol 5, 7 y 11, pádel y tenis: reservas, precios de día y de noche, buffet y cierre de caja.',
     b:['Reservas y turnos fijos','Precio diurno y nocturno','Buffet y cierre de caja'],
@@ -520,7 +521,7 @@ window.abrirFicha = id => {
     <div class="ficha-h"><span class="em">${a.e}</span><div><h3>${esc(a.n)}</h3><p>${esc(a.t)}</p></div></div>
     ${a.ok ? '' : '<div class="aviso">Esta app todavía está en desarrollo: se puede mostrar, pero no enviar como prueba.</div>'}
     <div class="box"><p>${esc(a.d)}</p><ul>${a.b.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>
-    <div class="links">${link(a.demo, '▶ Ver demo')}${a.video ? link(videoLink('basica'), '🎬 Videos') : ''}${link(a.ayuda, '📖 Instructivo')}${link(a.ficha, '📄 Folleto')}</div>
+    <div class="links">${link(a.demo, '▶ Ver demo')}${a.vivo ? link(a.vivo, '📱📱 Demo tiempo real') : ''}${a.video ? link(videoLink('basica'), '🎬 Videos') : ''}${link(a.ayuda, '📖 Instructivo')}${link(a.ficha, '📄 Folleto')}</div>
     ${a.ok ? `
     <h2>${a.video ? "Enviar por WhatsApp" : "Enviar la prueba por WhatsApp"}</h2>
     <div class="box">
